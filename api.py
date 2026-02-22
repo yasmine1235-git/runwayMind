@@ -93,7 +93,7 @@ class SearchRequest(BaseModel):
 
 @app.get("/")
 def serve_frontend():
-    return FileResponse("RunwayMind.html")
+    return FileResponse("Runwaymind.html")
 
 @app.post("/search")
 def search(req: SearchRequest):
