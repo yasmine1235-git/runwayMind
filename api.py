@@ -10,6 +10,25 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from typing import Optional
 from transformers import CLIPProcessor, CLIPModel
+from huggingface_hub import hf_hub_download
+import os
+from huggingface_hub import hf_hub_download
+
+hf_hub_download(
+    repo_id="yassminebenalaya/runwayMindData",
+    filename="runway_index.faiss",
+    repo_type="dataset",
+    local_dir="/app",
+    token=os.environ.get("HF_TOKEN")
+)
+hf_hub_download(
+    repo_id="yassminebenalaya/runwayMindData",
+    filename="runway_filtered.parquet",
+    repo_type="dataset",
+    local_dir="/app",
+    token=os.environ.get("HF_TOKEN")
+)
+
 
 print("Loading FAISS index...")
 index = faiss.read_index("runway_index.faiss")
