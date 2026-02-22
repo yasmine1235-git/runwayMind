@@ -51,9 +51,14 @@ app = FastAPI(title="RunwayMind API")
 def encode_text(query: str) -> np.ndarray:
     inputs = processor(text=[query], return_tensors="pt", padding=True)
     with torch.no_grad():
-        features = model.get_text_features(**inputs)
-    vec = features.cpu().numpy().astype("float32")
-    faiss.normalize_L2(vec)
+        output = model.get_text_features(**inputs)
+        # extract tensor from the BaseModelOutputWithPooling
+        if hasattr(output, "pooler_output"):
+            features = output.pooler_output
+        else:
+            features = output  # already a tensor
+        vec = features.cpu().numpy().astype("float32")
+        vec = vec.reshape(1, -1)  # 2D for FAISS
     return vec
 
 def encode_image(image_bytes: bytes) -> np.ndarray:
